@@ -257,6 +257,18 @@ function renderHistory() {
     select.append(option);
   });
   $('restore-history').disabled = true;
+  $('clear-history').disabled = queryHistory.length === 0;
+}
+
+function clearHistory() {
+  queryHistory = [];
+  try {
+    localStorage.removeItem(historyKey());
+  } catch (error) {
+    console.warn('SQL履歴を削除できませんでした:', error);
+  }
+  renderHistory();
+  setStatus('実行履歴を消去しました');
 }
 
 function setStatus(message) {
@@ -1170,6 +1182,11 @@ function bind() {
   $('export-json').addEventListener('click', () => exportResults('json'));
   $('query-history').addEventListener('change', event => {
     $('restore-history').disabled = event.target.value === '';
+  });
+  $('clear-history').addEventListener('click', () => {
+    if (!queryHistory.length) return;
+    if (!window.confirm('このデータベースのSQL実行履歴をすべて消去しますか？')) return;
+    clearHistory();
   });
   $('restore-history').addEventListener('click', () => {
     const item = queryHistory[Number($('query-history').value)];
