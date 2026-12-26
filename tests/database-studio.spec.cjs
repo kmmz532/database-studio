@@ -787,3 +787,24 @@ test('SQL実行後も選択中のテーブルデータを表示し続ける',asy
  await expect(page.locator('#data-title')).toHaveText('keep_selection');
  await expect(page.locator('#table-data')).toContainText('after');
 });
+
+
+test('選択中のデータベースのSQL実行履歴を確認してから消去できる',async({page})=>{
+ await open(page);
+ await page.locator('#sql-editor').fill('SELECT 42 AS answer;');
+ await page.locator('#run-query').click();
+ await expect(page.locator('#query-status')).toContainText('完了');
+ await expect(page.locator('#query-history option')).toHaveCount(2);
+ const clear=page.locator('#clear-history');
+ await expect(clear).toBeEnabled();
+ page.once('dialog',dialog=>dialog.dismiss());
+ await clear.click();
+ await expect(page.locator('#query-history option')).toHaveCount(2);
+ page.once('dialog',dialog=>dialog.accept());
+ await clear.click();
+ await expect(page.locator('#query-history option')).toHaveCount(1);
+ await expect(page.locator('#query-history')).toHaveText('履歴はありません');
+ await expect(clear).toBeDisabled();
+ await page.reload();
+ await expect(page.locator('#query-history')).toHaveText('履歴はありません');
+});
