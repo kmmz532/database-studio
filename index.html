@@ -16,8 +16,8 @@
 <link rel="apple-touch-icon" href="./assets/icon-192.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/fontawesome.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/solid.min.css">
-<link rel="stylesheet" href="./assets/style.css?v=20261223-03">
-<script type="module" src="./app.js?v=20261223-03"></script>
+<link rel="stylesheet" href="./assets/style.css?v=20261227-01">
+<script type="module" src="./app.js?v=20261227-01"></script>
 <title>Database Studio</title>
 </head>
 <body>
@@ -111,6 +111,7 @@ SELECT * FROM users;</textarea>
             <label class="sr-only" for="query-history">実行履歴</label>
             <select id="query-history" aria-label="実行履歴"><option value="">履歴はありません</option></select>
             <button id="restore-history" class="button tonal" type="button" disabled>復元</button>
+            <button id="clear-history" class="button text-button" type="button" disabled>履歴を消去</button>
           </div>
           <span id="query-status" class="sr-only" role="status" aria-live="polite">待機中</span>
           <div id="query-error" class="query-error" role="alert" hidden></div>
