@@ -12,6 +12,16 @@ SQLiteデータベースをブラウザ内で作成・操作するローカル�
 python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
-http://127.0.0.1:8765/ を開く。テストは次の手順で実行する。\n\n```sh\nnpm install --no-save --package-lock=false @playwright/test@1.58.2\nnpx playwright install chromium\nnpx playwright test tests/database-studio.spec.cjs --workers=1\n```
+http://127.0.0.1:8765/ を開く。
+
+## テスト
+
+Playwrightによるブラウザテストは、次の手順で実行する。依存関係はリポジトリに追加せず、ローカルの一時的なnpmインストールを使用する。
+
+```sh
+npm install --no-save --package-lock=false @playwright/test@1.58.2
+npx playwright install chromium
+npx playwright test tests/database-studio.spec.cjs --workers=1
+```
 
 [開発資料](docs/README.md) · [仕様](docs/product.md) · [AI向け指示](AGENTS.md)
